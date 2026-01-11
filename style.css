@@ -1,0 +1,85 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.sunshine{
+    position: absolute;
+    width: 99px;
+    height: 99px;
+    border-radius: 50%;
+    box-shadow: 0 0 17px 8px orange,
+    0 0 17px 8px orange,
+    inset 0 0 35px 13px orange;
+    animation: shining 2s ease-in-out infinite alternate;
+}
+
+.sun{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background: url(sun.png);
+    position: absolute;
+}
+
+.universe{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(stars.png);
+}
+
+.earth{
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    background: url(earth.png);
+    position: relative;
+    animation: earth-orbit 7s linear infinite;
+}
+
+/*moon*/
+.earth:after{
+    content: "";
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    position: absolute;
+    background: url(moon.png);
+    top: 15px;
+    left: 15px;
+    animation: moon-orbit 3s linear infinite;
+}
+
+@keyframes  shining {
+    0%{
+        box-shadow: 0 0 17px 8px orange,
+        0 0 17px 8px orange,
+        inset 0 0 35px 13px orange;
+    }
+    100%{
+        box-shadow: 0 0 22px 13px orange,
+        0 0 22px 13px orange,
+        inset 0 0 40px 18px orange;
+    }
+}
+@keyframes earth-orbit {
+    0% {
+        transform: rotate(0deg) translateX(190px) rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg) translateX(190px) rotate(-360deg);
+    }
+}
+@keyframes moon-orbit {
+    0% {
+        transform: rotate(0deg) translateX(60px) rotate(0deg);
+    }
+    100% {
+        transform: rotate(-360deg) translateX(60px) rotate(360deg);
+    }
+}
